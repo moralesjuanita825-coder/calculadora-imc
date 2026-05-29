@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calculadora IMC</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body{
+    background:#f4f8f5;
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:25px;
+}
+
+.container{
+    width:1200px;
+    max-width:100%;
+}
+
+.header{
+    background:#4CAF50;
+    color:white;
+    text-align:center;
+    padding:20px;
+    border-radius:20px;
+    margin-bottom:20px;
+    box-shadow:0 5px 15px rgba(0,0,0,.1);
+}
+
+.header h1{
+    font-size:32px;
+    margin-bottom:5px;
+}
+
+.header p{
+    opacity:.9;
+}
+
+.content{
+    display:flex;
+    gap:20px;
+}
+
+.card{
+    background:white;
+    border-radius:20px;
+    padding:25px;
+    box-shadow:0 4px 15px rgba(0,0,0,.08);
+}
+
+.info{
+    width:30%;
+}
+
+.calculadora{
+    width:40%;
+}
+
+.tabla{
+    width:30%;
+}
+
+.card h2{
+    color:#2e7d32;
+    margin-bottom:15px;
+    text-align:center;
+}
+
+.info p{
+    color:#555;
+    line-height:1.8;
+    text-align:justify;
+}
+
+.formula{
+    margin-top:20px;
+    background:#e8f5e9;
+    padding:15px;
+    border-radius:12px;
+    text-align:center;
+    font-size:18px;
+    font-weight:bold;
+    color:#2e7d32;
+}
+
+label{
+    display:block;
+    margin-top:15px;
+    margin-bottom:8px;
+    font-weight:600;
+    color:#444;
+}
+
+input{
+    width:100%;
+    padding:12px;
+    border:2px solid #c8e6c9;
+    border-radius:12px;
+    font-size:16px;
+}
+
+input:focus{
+    outline:none;
+    border-color:#4CAF50;
+}
+
+button{
+    width:100%;
+    margin-top:20px;
+    padding:14px;
+    border:none;
+    border-radius:12px;
+    background:#4CAF50;
+    color:white;
+    font-size:17px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+button:hover{
+    background:#43a047;
+}
+
+.resultado{
+    margin-top:25px;
+    background:#f1f8f4;
+    padding:20px;
+    border-radius:15px;
+    text-align:center;
+}
+
+.resultado h3{
+    color:#666;
+    margin-bottom:10px;
+}
+
+.imc{
+    font-size:45px;
+    font-weight:bold;
+    color:#2e7d32;
+}
+
+.estado{
+    margin-top:10px;
+    font-size:22px;
+    font-weight:600;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+th{
+    background:#4CAF50;
+    color:white;
+    padding:12px;
+}
+
+td{
+    padding:12px;
+    border-bottom:1px solid #e0e0e0;
+    text-align:center;
+}
+
+tr:hover{
+    background:#f7fff8;
+}
+
+.footer{
+    text-align:center;
+    margin-top:15px;
+    color:#777;
+    font-size:13px;
+}
+
+@media(max-width:1000px){
+
+    .content{
+        flex-direction:column;
+    }
+
+    .info,
+    .calculadora,
+    .tabla{
+        width:100%;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <h1>💚 Calculadora de Índice de Masa Corporal</h1>
+        <p>Clasificación basada en los criterios internacionales de la OMS</p>
+    </div>
+
+    <div class="content">
+
+        <!-- INFORMACIÓN -->
+        <div class="card info">
+
+            <h2>📖 ¿Qué es el IMC?</h2>
+
+            <p>
+                El Índice de Masa Corporal (IMC) es un indicador utilizado
+                para relacionar el peso y la estatura de una persona.
+                Permite estimar si se encuentra dentro de un rango de peso
+                saludable y es una de las herramientas más utilizadas en el
+                ámbito de la salud y la nutrición.
+            </p>
+
+            <div class="formula">
+                IMC = Peso (kg) ÷ Altura² (m)
+            </div>
+
+        </div>
+
+        <!-- CALCULADORA -->
+        <div class="card calculadora">
+
+            <h2>🧮 Calcular IMC</h2>
+
+            <label>⚖️ Peso (kg)</label>
+            <input type="number" id="peso" step="0.1" placeholder="Ej: 70">
+
+            <label>📏 Altura (m)</label>
+            <input type="number" id="altura" step="0.01" placeholder="Ej: 1.75">
+
+            <button onclick="calcularIMC()">
+                Calcular
+            </button>
+
+            <div class="resultado">
+
+                <h3>Resultado</h3>
+
+                <div id="imc" class="imc">--</div>
+
+                <div id="estado" class="estado">
+                    Ingrese sus datos
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- TABLA -->
+        <div class="card tabla">
+
+            <h2>📊 Clasificación OMS</h2>
+
+            <table>
+
+                <tr>
+                    <th>IMC</th>
+                    <th>Categoría</th>
+                </tr>
+
+                <tr>
+                    <td>&lt; 18.5</td>
+                    <td>Bajo peso</td>
+                </tr>
+
+                <tr>
+                    <td>18.5 - 24.9</td>
+                    <td>Peso normal</td>
+                </tr>
+
+                <tr>
+                    <td>25 - 29.9</td>
+                    <td>Sobrepeso</td>
+                </tr>
+
+                <tr>
+                    <td>30 - 34.9</td>
+                    <td>Obesidad I</td>
+                </tr>
+
+                <tr>
+                    <td>35 - 39.9</td>
+                    <td>Obesidad II</td>
+                </tr>
+
+                <tr>
+                    <td>≥ 40</td>
+                    <td>Obesidad III</td>
+                </tr>
+
+            </table>
+
+        </div>
+
+    </div>
+
+    <div class="footer">
+        Organización Mundial de la Salud (OMS)
+    </div>
+
+</div>
+
+<script>
+
+function calcularIMC(){
+
+    let peso = parseFloat(document.getElementById("peso").value);
+    let altura = parseFloat(document.getElementById("altura").value);
+
+    if(!peso || !altura){
+        alert("Por favor ingrese valores válidos.");
+        return;
+    }
+
+    let imc = peso / (altura * altura);
+
+    let categoria = "";
+
+    if(imc < 18.5)
+        categoria = "🔵 Bajo peso";
+
+    else if(imc < 25)
+        categoria = "🟢 Peso normal";
+
+    else if(imc < 30)
+        categoria = "🟡 Sobrepeso";
+
+    else if(imc < 35)
+        categoria = "🟠 Obesidad I";
+
+    else if(imc < 40)
+        categoria = "🔴 Obesidad II";
+
+    else
+        categoria = "🚨 Obesidad III";
+
+    document.getElementById("imc").innerHTML = imc.toFixed(2);
+    document.getElementById("estado").innerHTML = categoria;
+}
+
+</script>
+
+</body>
+</html>
